@@ -1,0 +1,33 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "release": "2025-03-18",
+  "published": "2025-03-18",
+  "record": "https://zenodo.org/records/15059443",
+  "licence": "cc-by-4.0",
+  "zip": {
+    "url": "https://zenodo.org/api/records/15059443/files/CEDS_v_2025_03_18_aggregate.zip/content",
+    "bytes": 62726328,
+    "checksum": "md5:262b30b8f88708d6a567dbb58ec623a5"
+  },
+  "files": [
+    {
+      "name": "so2-by-country.csv",
+      "fileInZip": "CEDS_v_2025_03_18_aggregate/SO2_CEDS_estimates_by_country_v_2025_03_18.csv",
+      "bytes": 1105523,
+      "sha256": "22a97806724c5a58c66f22d7b0caa6f9f066c63d6d9d9eb5d0d9122258f55539"
+    },
+    {
+      "name": "so2-world-by-sector.csv",
+      "fileInZip": "CEDS_v_2025_03_18_aggregate/SO2_CEDS_global_estimates_by_sector_v_2025_03_18.csv",
+      "bytes": 164445,
+      "sha256": "76c3f8ea998da9dfc0a588c9e86b5d85ec1ff2c4b26e9f9997b11b8c57cad44e"
+    },
+    {
+      "name": "so2-by-country-and-sector-from-1970.csv.gz",
+      "fileInZip": "CEDS_v_2025_03_18_aggregate/SO2_CEDS_estimates_by_country_sector_v_2025_03_18.csv",
+      "bytes": 1645999,
+      "sha256": "fa82a4086318805105f5351aa3278eb0e6c01495ef15a9721911cd352e627d93"
+    }
+  ]
+}

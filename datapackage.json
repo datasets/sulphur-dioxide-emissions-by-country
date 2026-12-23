@@ -1,0 +1,1383 @@
+{
+  "name": "sulphur-dioxide-emissions-by-country",
+  "title": "Sulphur Dioxide Emissions by Country",
+  "description": "Sulphur dioxide, the gas behind acid rain, emitted by each country every year since 1750, and its sources. On these estimates China has cut its emissions by 71% since 2006, to 11 million tonnes, close to India's 10 million.",
+  "keywords": [
+    "sulphur dioxide emissions by country",
+    "sulfur dioxide emissions",
+    "so2 emissions by country",
+    "acid rain",
+    "air pollution by country",
+    "china so2 emissions",
+    "india so2 emissions",
+    "shipping sulphur emissions"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://zenodo.org/records/15059443"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Community Emissions Data System (CEDS), release of 18 March 2025",
+      "path": "https://zenodo.org/records/15059443"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 600,
+    "gate": {
+      "minRows": 60280,
+      "key": [
+        "iso3",
+        "year"
+      ],
+      "maxKeyLoss": 0,
+      "dateField": "year",
+      "resources": {
+        "data/by-country-and-source.csv": {
+          "minRows": 11880,
+          "key": [
+            "iso3",
+            "year"
+          ],
+          "maxKeyLoss": 0,
+          "dateField": "year"
+        },
+        "data/world-by-source.csv": {
+          "minRows": 2466,
+          "key": [
+            "source",
+            "year"
+          ],
+          "maxKeyLoss": 0,
+          "dateField": "year"
+        },
+        "data/regions.csv": {
+          "minRows": 2466,
+          "key": [
+            "region",
+            "year"
+          ],
+          "maxKeyLoss": 0,
+          "dateField": "year"
+        },
+        "data/summary.csv": {
+          "minRows": 219,
+          "key": [
+            "iso3"
+          ],
+          "maxKeyLoss": 0,
+          "dateField": "latest_year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/by-country.csv",
+      "name": "by-country",
+      "title": "Sulphur dioxide emissions by country and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "iso3",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "Three-letter ISO country code. Kosovo has the unofficial code XKX.",
+            "constraints": {
+              "required": true,
+              "pattern": "[A-Z]{3}"
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "so2_kt",
+            "type": "number",
+            "description": "Emissions in thousand tonnes (kilotonnes) of SO2. Blank for Guam from 1960, where CEDS has no estimate.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/summary.csv",
+      "name": "summary",
+      "title": "Newest figure, rank and peak for each country",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "iso3"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "Three-letter ISO country code. Kosovo has the unofficial code XKX.",
+            "constraints": {
+              "required": true,
+              "pattern": "[A-Z]{3}"
+            }
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "Continent.",
+            "constraints": {
+              "enum": [
+                "Africa",
+                "Asia",
+                "Europe",
+                "North America",
+                "Oceania",
+                "South America"
+              ]
+            }
+          },
+          {
+            "name": "latest_year",
+            "type": "integer",
+            "description": "Newest year in the data."
+          },
+          {
+            "name": "latest_kt",
+            "type": "number",
+            "description": "Emissions in the newest year, in thousand tonnes (kilotonnes) of SO2.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "Rank in the newest year; 1 is the largest emitter.",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "share_of_world_pct",
+            "type": "number",
+            "description": "Share of world emissions in the newest year, percent.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "peak_year",
+            "type": "integer",
+            "description": "Year of the highest emissions since 1750."
+          },
+          {
+            "name": "peak_kt",
+            "type": "number",
+            "description": "Emissions in the peak year, in thousand tonnes (kilotonnes) of SO2.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "change_since_peak_pct",
+            "type": "number",
+            "description": "Change from the peak year to the newest year, percent."
+          },
+          {
+            "name": "ten_years_earlier_kt",
+            "type": "number",
+            "description": "Emissions ten years before the newest year, in thousand tonnes (kilotonnes) of SO2.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/by-country-and-source.csv",
+      "name": "by-country-and-source",
+      "title": "Sulphur dioxide emissions by country and source since 1970",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "iso3",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "Three-letter ISO country code. Kosovo has the unofficial code XKX.",
+            "constraints": {
+              "required": true,
+              "pattern": "[A-Z]{3}"
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "power_and_heat_kt",
+            "type": "number",
+            "description": "From power stations and plants that sell heat, in thousand tonnes (kilotonnes) of SO2.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "fuel_production_kt",
+            "type": "number",
+            "description": "From producing and refining oil, gas and coal, including gas flaring and coal fires, in thousand tonnes (kilotonnes) of SO2.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "factories_and_smelters_kt",
+            "type": "number",
+            "description": "From industry: fuel burned in factories, metal smelting, cement, chemicals and paper, in thousand tonnes (kilotonnes) of SO2.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "homes_offices_farms_kt",
+            "type": "number",
+            "description": "From fuel burned in homes, offices, shops, farms and fishing, in thousand tonnes (kilotonnes) of SO2.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "domestic_transport_kt",
+            "type": "number",
+            "description": "From road, rail, and ships and planes within the country, in thousand tonnes (kilotonnes) of SO2.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "waste_and_other_kt",
+            "type": "number",
+            "description": "From waste burning and fuel use not classified elsewhere, in thousand tonnes (kilotonnes) of SO2.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/world-by-source.csv",
+      "name": "world-by-source",
+      "title": "World sulphur dioxide emissions by source and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "source",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "source",
+            "type": "string",
+            "description": "Where the emissions come from, or All sources for the world total.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "All sources",
+                "Power and heat plants",
+                "Oil, gas and coal production",
+                "Factories and smelters",
+                "Homes, offices and farms",
+                "Domestic transport",
+                "International shipping",
+                "International aviation",
+                "Waste and other"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "so2_kt",
+            "type": "number",
+            "description": "World emissions in thousand tonnes (kilotonnes) of SO2.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regions.csv",
+      "name": "regions",
+      "title": "Sulphur dioxide emissions by continent and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "region",
+            "type": "string",
+            "description": "World, a continent, the European Union (today's 27 members in every year; also counted in the continents), or International shipping and aviation, which belongs to no continent.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "World",
+                "Africa",
+                "Asia",
+                "Europe",
+                "North America",
+                "Oceania",
+                "South America",
+                "European Union",
+                "International shipping and aviation"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "so2_kt",
+            "type": "number",
+            "description": "Emissions in thousand tonnes (kilotonnes) of SO2.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "china-india-us-eu",
+      "title": "China has cut its sulphur dioxide by 71% since 2006. India's has risen by more than half",
+      "description": "The gas behind acid rain, in millions of tonnes a year. The US peaked at 30 million in 1973 and is down 95%. The European Union's 27 countries peaked at 34 million in 1980 and are down 96%. On these estimates China has cut its emissions by 71% since 2006, to 11 million tonnes, close to India's 10 million.",
+      "resources": [
+        "by-country"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": "toNumber(datum.so2_kt) >= 0"
+          },
+          {
+            "calculate": "indexof([\"AUT\", \"BEL\", \"BGR\", \"HRV\", \"CYP\", \"CZE\", \"DNK\", \"EST\", \"FIN\", \"FRA\", \"DEU\", \"GRC\", \"HUN\", \"IRL\", \"ITA\", \"LVA\", \"LTU\", \"LUX\", \"MLT\", \"NLD\", \"POL\", \"PRT\", \"ROU\", \"SVK\", \"SVN\", \"ESP\", \"SWE\"], datum.iso3) >= 0 ? 'EU' : datum.country",
+            "as": "grp"
+          },
+          {
+            "filter": {
+              "field": "grp",
+              "oneOf": [
+                "China",
+                "India",
+                "United States",
+                "EU"
+              ]
+            }
+          },
+          {
+            "calculate": "toNumber(datum.so2_kt)",
+            "as": "n"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "n",
+                "as": "t"
+              }
+            ],
+            "groupby": [
+              "year",
+              "grp"
+            ]
+          },
+          {
+            "filter": {
+              "field": "grp",
+              "oneOf": [
+                "China",
+                "India",
+                "United States",
+                "EU"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.t) && datum.t !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.t) / 1000",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.grp === 'China' ? 'China' : datum.grp === 'India' ? 'India' : datum.grp === 'United States' ? 'US' : datum.grp === 'EU' ? 'EU' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'China' ? 0 : datum.lab === 'India' ? 8 : datum.lab === 'US' ? -5 : datum.lab === 'EU' ? 7 : 0",
+            "as": "ldy"
+          },
+          {
+            "filter": "datum.x >= 1900"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "x",
+                "as": "px"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          },
+          {
+            "calculate": "isValid(datum.px) && datum.x - datum.px > 1.5 ? 1 : 0",
+            "as": "brk"
+          },
+          {
+            "window": [
+              {
+                "op": "sum",
+                "field": "brk",
+                "as": "seg"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "domainMin": 1900
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Sulphur dioxide, million tonnes a year",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 40
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "India",
+                    "US",
+                    "EU"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#c2410c",
+                    "#2563eb",
+                    "#8b929d"
+                  ]
+                }
+              },
+              "detail": {
+                "field": "seg",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Country or group"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Sulphur dioxide, million tonnes a year",
+                  "format": ",.1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "count",
+                    "as": "nseg"
+                  }
+                ],
+                "groupby": [
+                  "lab",
+                  "seg"
+                ]
+              },
+              {
+                "filter": "datum.nseg === 1"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 22,
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Sulphur dioxide, million tonnes a year",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 40
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "India",
+                    "US",
+                    "EU"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#c2410c",
+                    "#2563eb",
+                    "#8b929d"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "x",
+                    "as": "lastx"
+                  }
+                ],
+                "groupby": [
+                  "lab"
+                ]
+              },
+              {
+                "filter": "datum.x - datum.lastx == 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "middle",
+              "dx": 7,
+              "dy": {
+                "expr": "datum.ldy"
+              },
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Sulphur dioxide, million tonnes a year",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 40
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "India",
+                    "US",
+                    "EU"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#c2410c",
+                    "#2563eb",
+                    "#8b929d"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "power-stations",
+      "title": "China's power stations emit 91% less sulphur dioxide than in 2006. India's emit 82% more",
+      "description": "Sulphur dioxide from power stations and heating plants, in millions of tonnes a year. China's fell from 16 million in 2006 to 1.5 million in 2023. India's rose from 3.4 million to 6.2 million, four times as much as China's and more than Russia emits from everything. The US is down from 17 million in 1977 to 0.8 million.",
+      "resources": [
+        "by-country-and-source"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": {
+              "field": "country",
+              "oneOf": [
+                "China",
+                "India",
+                "United States"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.power_and_heat_kt) && datum.power_and_heat_kt !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.power_and_heat_kt) / 1000",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.country === 'China' ? 'China' : datum.country === 'India' ? 'India' : datum.country === 'United States' ? 'US' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'China' ? 0 : datum.lab === 'India' ? 0 : datum.lab === 'US' ? 6 : 0",
+            "as": "ldy"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "x",
+                "as": "px"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          },
+          {
+            "calculate": "isValid(datum.px) && datum.x - datum.px > 1.5 ? 1 : 0",
+            "as": "brk"
+          },
+          {
+            "window": [
+              {
+                "op": "sum",
+                "field": "brk",
+                "as": "seg"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "zero": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Sulphur dioxide, million tonnes a year",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 18
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "India",
+                    "US"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#c2410c",
+                    "#8b929d"
+                  ]
+                }
+              },
+              "detail": {
+                "field": "seg",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Country"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Sulphur dioxide, million tonnes a year",
+                  "format": ",.1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "count",
+                    "as": "nseg"
+                  }
+                ],
+                "groupby": [
+                  "lab",
+                  "seg"
+                ]
+              },
+              {
+                "filter": "datum.nseg === 1"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 22,
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Sulphur dioxide, million tonnes a year",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 18
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "India",
+                    "US"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#c2410c",
+                    "#8b929d"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "x",
+                    "as": "lastx"
+                  }
+                ],
+                "groupby": [
+                  "lab"
+                ]
+              },
+              {
+                "filter": "datum.x - datum.lastx == 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "middle",
+              "dx": 7,
+              "dy": {
+                "expr": "datum.ldy"
+              },
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Sulphur dioxide, million tonnes a year",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 18
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "India",
+                    "US"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#c2410c",
+                    "#8b929d"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "world",
+      "title": "World sulphur dioxide has halved, from 138 million tonnes in 1979 to 69 million in 2023",
+      "description": "Millions of tonnes a year from burning fuel and from industry, for the whole world. The total fell from 138 million in 1979 to 69 million in 2023. Ships on international routes went from 10 million in 2019 to 2 million in 2020, when a global limit on sulphur in ship fuel took effect. Volcanoes and wildfires are not counted.",
+      "resources": [
+        "world-by-source"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": {
+              "field": "source",
+              "oneOf": [
+                "All sources",
+                "International shipping"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.so2_kt) && datum.so2_kt !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.so2_kt) / 1000",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.source === 'All sources' ? 'World' : datum.source === 'International shipping' ? 'Ships' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'World' ? 0 : datum.lab === 'Ships' ? 0 : 0",
+            "as": "ldy"
+          },
+          {
+            "filter": "datum.x >= 1850"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "x",
+                "as": "px"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          },
+          {
+            "calculate": "isValid(datum.px) && datum.x - datum.px > 1.5 ? 1 : 0",
+            "as": "brk"
+          },
+          {
+            "window": [
+              {
+                "op": "sum",
+                "field": "brk",
+                "as": "seg"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "domainMin": 1850
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Sulphur dioxide, million tonnes a year",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 150
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "World",
+                    "Ships"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb"
+                  ]
+                }
+              },
+              "detail": {
+                "field": "seg",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Source"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Sulphur dioxide, million tonnes a year",
+                  "format": ",.1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "count",
+                    "as": "nseg"
+                  }
+                ],
+                "groupby": [
+                  "lab",
+                  "seg"
+                ]
+              },
+              {
+                "filter": "datum.nseg === 1"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 22,
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Sulphur dioxide, million tonnes a year",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 150
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "World",
+                    "Ships"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "x",
+                    "as": "lastx"
+                  }
+                ],
+                "groupby": [
+                  "lab"
+                ]
+              },
+              {
+                "filter": "datum.x - datum.lastx == 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "middle",
+              "dx": 7,
+              "dy": {
+                "expr": "datum.ldy"
+              },
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Sulphur dioxide, million tonnes a year",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 150
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "World",
+                    "Ships"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 1979,
+                  "v": 137.85,
+                  "t": "138"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dy": -10,
+              "fontSize": 12,
+              "color": "#4b5563",
+              "lineBreak": "\n"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Sulphur dioxide, million tonnes a year",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 150
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 2023,
+                  "v": 69.1,
+                  "t": "69"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dy": -14,
+              "fontSize": 12,
+              "color": "#4b5563",
+              "lineBreak": "\n"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Sulphur dioxide, million tonnes a year",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 150
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
